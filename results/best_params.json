@@ -1,0 +1,9 @@
+{
+  "input_chunk_length": 100,
+  "output_chunk_length": 6,
+  "num_stacks": 2,
+  "num_blocks": 2,
+  "layer_widths": 146,
+  "lr": 0.01,
+  "batch_size": 64
+}

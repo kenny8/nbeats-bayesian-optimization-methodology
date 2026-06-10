@@ -1,0 +1,25 @@
+# ========= Core data & math ==========
+numpy>=1.26
+pandas>=2.2
+
+# ========= ML / forecasting (Darts + PyTorch) ==========
+u8darts==0.41.0
+pytorch-lightning>=2.0
+
+# --- Выбор версии torch ---
+# Для GPU (CUDA 12.6) – раскомментируй строку ниже и закомментируй CPU версию:
+ --extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.12.0+cu126
+#
+# Для CPU (по умолчанию):
+# torch>=2.0
+
+# ========= Scaling & metrics ==========
+scikit-learn>=1.4
+
+# ========= Bayesian optimisation ==========
+scikit-optimize>=0.9
+
+# ========= Misc ==========
+tqdm
+tzdata
