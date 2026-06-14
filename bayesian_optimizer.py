@@ -5,7 +5,7 @@ import logging
 from skopt import gp_minimize
 from skopt.space import Integer, Real
 
-logger = logging.getLogger("metoda")
+logger = logging.getLogger("nbeats")
 
 
 class BayesianOptimizer:
@@ -47,7 +47,18 @@ class BayesianOptimizer:
         Returns:
             best_params (dict), best_mae (float)
         """
+        self._call_count = 0
+
         def _wrapped(params):
+            self._call_count += 1
+            if self._call_count <= self.n_init:
+                step_type = "BO_INIT"
+                progress = f"[{self._call_count}/{self.n_init}]"
+            else:
+                step_type = "BO_ITER"
+                iter_num = self._call_count - self.n_init
+                progress = f"[{iter_num}/{self.n_iter}]"
+            logger.info(f"BO: {step_type} {progress}")
             kwargs = {
                 "input_chunk_length": int(params[0]),
                 "output_chunk_length": int(params[1]),

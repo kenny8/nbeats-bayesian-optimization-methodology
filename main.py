@@ -15,8 +15,10 @@ from metrics import compute_all_metrics
 from save_results import save_predictions, save_metrics, save_training_history
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
-logger = logging.getLogger("metoda")
-
+logger = logging.getLogger("nbeats")
+file_handler = logging.FileHandler("nbeats.log", encoding="utf-8")
+file_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s: %(message)s"))
+logging.getLogger().addHandler(file_handler)
 
 def naive_mae(y: np.ndarray) -> float:
     """Наивный MAE (lag-1 для дневного ряда без сезонности)."""
@@ -39,7 +41,7 @@ def main():
     # === 3. Байесовская оптимизация (короткие эпохи для скорости) ===
     def bo_objective(**params) -> float:
         model = NBeatsModel(device="auto")
-        model.fit(train_scaled, val_df=val_scaled, n_epochs=10, **params)
+        model.fit(train_scaled, val_df=val_scaled, n_epochs=50, **params)
         preds = model.predict(len(val_scaled))
         return float(np.mean(np.abs(val_scaled["y"].values - preds)))
 

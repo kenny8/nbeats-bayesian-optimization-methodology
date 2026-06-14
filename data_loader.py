@@ -4,7 +4,7 @@ import pandas as pd
 import logging
 from pathlib import Path
 
-logger = logging.getLogger("metoda")
+logger = logging.getLogger("nbeats")
 
 
 def load_data(path: Path | str) -> pd.DataFrame:

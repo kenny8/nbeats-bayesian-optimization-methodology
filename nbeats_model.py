@@ -9,7 +9,7 @@ from darts import TimeSeries
 
 from loss_history import LossHistoryCallback
 
-logger = logging.getLogger("metoda")
+logger = logging.getLogger("nbeats")
 
 # Трейнер — опционально: early stopping
 from pytorch_lightning.callbacks import EarlyStopping

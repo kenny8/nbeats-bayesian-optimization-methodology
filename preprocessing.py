@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 from config import TRAIN_RATIO, VAL_RATIO, TEST_RATIO
 
-logger = logging.getLogger("metoda")
+logger = logging.getLogger("nbeats")
 
 
 class TimeSeriesScaler:
